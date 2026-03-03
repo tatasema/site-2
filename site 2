@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Homenagem - Mês das Mulheres</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+<style>
+  :root {
+    --bg:#000;--card-bg:#0f0f10;--text:#ececec;--muted:#bdbdbd;--accent:#ff2b3b;--accent-dark:#c11f2a;
+  }
+  .light {
+    --bg:#f6f6f7;--card-bg:#fff;--text:#1a1a1a;--muted:#6b6b6b;--accent:#d6333a;--accent-dark:#b2222b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,sans-serif;}
+  html,body{height:100%;overflow-x:hidden;background-image:url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStnD_u9D3F5OK-gjlnv2R00Ew142fgnBTwyQ&s');background-size:cover;background-position:center;background-attachment:fixed;color:var(--text);display:flex;align-items:center;justify-content:center;min-height:100vh;padding:18px;}
+  body.light{background-color:var(--bg);}
+  .card {
+    width:380px;max-width:100%;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:18px;border:1px solid rgba(255,43,59,0.12);box-shadow:0 10px 30px rgba(0,0,0,0.6);overflow:hidden;z-index:10;backdrop-filter:blur(6px);position:relative;
+  }
+  .header-img {
+    height:120px;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,var(--accent),var(--accent-dark));color:#fff;font-weight:700;font-size:1.3rem;padding:0 14px;text-align:center;
+  }
+  .content{padding:22px;text-align:center;}
+  .intro-text{color:var(--muted);font-size:0.95rem;margin-bottom:10px;}
+  .quote-box {
+    font-style:italic;color:var(--text);min-height:70px;margin:18px 0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.02);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);overflow-wrap:anywhere;
+  }
+  .btn-celebrate {
+    background:linear-gradient(90deg,var(--accent),var(--accent-dark));border:none;color:#fff;padding:12px 28px;border-radius:999px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(255,43,59,0.18);transition:transform 0.18s ease,filter 0.18s ease;margin:10px 0 10px 0;width:auto;touch-action:manipulation;
+  }
+  .btn-celebrate:hover{transform:translateY(-3px);filter:brightness(1.03);}
+  .btn-celebrate:active{transform:scale(0.98);}
+  .btn-extra {
+    background:linear-gradient(90deg,var(--accent),var(--accent-dark));border:none;color:#fff;padding:8px 14px;border-radius:999px;font-weight:600;cursor:pointer;box-shadow:0 4px 12px rgba(255,43,59,0.15);margin:6px;font-size:0.9rem;touch-action:manipulation;white-space:nowrap;
+  }
+  .btn-group{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+  textarea#customMessage {
+    width:100%;border-radius:8px;padding:10px;font-size:0.95rem;border:1px solid rgba(255,43,59,0.15);background:rgba(255,255,255,0.03);color:var(--text);resize:vertical;min-height:64px;margin-bottom:8px;outline:none;
+  }
+  textarea#customMessage:focus {
+    border-color:rgba(255,43,59,0.35);box-shadow:0 0 0 3px rgba(255,43,59,0.12);
+  }
+  #feedback {
+    color:var(--accent);font-weight:600;margin-top:6px;min-height:20px;font-size:0.9rem;height:auto;
+  }
+  #countdown {
+    margin-top:12px;font-weight:700;color:var(--accent);line-height:1.25;
+  }
+  .share-buttons {
+    margin-top:12px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;
+  }
+  .share-button {
+    background:var(--accent);border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;box-shadow:0 4px 10px rgba(255,43,59,0.3);user-select:none;touch-action:manipulation;
+  }
+  .share-button:hover{background:var(--accent-dark);}
+  #themeToggle {
+    position:fixed;top:16px;right:16px;background:var(--accent);border:none;color:#fff;padding:10px 12px;border-radius:8px;cursor:pointer;z-index:60;touch-action:manipulation;
+  }
+  #themeToggle:hover{background:var(--accent-dark);}
+  .music-player {
+    margin-top:12px;border-radius:12px;overflow:hidden;border:1px solid rgba(29,185,84,0.06);
+  }
+  #inspirationMessage {
+    position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:18px;z-index:80;background:rgba(0,0,0,0.55);backdrop-filter:blur(6px);
+  }
+  #inspirationMessage .dialog {
+    width:min(520px,100%);background:var(--card-bg);color:var(--text);border:1px solid rgba(255,43,59,0.16);border-radius:14px;padding:18px 16px;box-shadow:0 20px 60px rgba(0,0,0,0.55);text-align:center;
+  }
+  #inspirationMessage .dialog p {
+    color:var(--text);font-weight:700;line-height:1.25;
+  }
+  #inspirationMessage .dialog small {
+    display:block;margin-top:8px;color:var(--muted);
+  }
+  #inspirationMessage .dialog button {
+    margin-top:12px;
+  }
+  @media (max-width:700px) {
+    .card{width:92%;}
+    #themeToggle{top:auto;bottom:12px;right:12px;}
+    .content{padding:18px;}
+    .header-img{height:110px;}
+    .btn-celebrate{width:100%;}
+    body{background-attachment:scroll;}
+  }
+</style>
+</head>
+<body>
+<button id="themeToggle" aria-label="Alternar tema">Tema</button>
+<main class="card" role="main" aria-label="Homenagem Mês das Mulheres">
+  <header class="header-img">Mês das Mulheres</header>
+  <section class="content">
+    <p class="intro-text">Homenagem à força e ao talento de todas as mulheres.</p>
+    <div class="quote-box" id="quoteBox"><p id="quoteText">"Onde há uma mulher, há magia e revolução."</p></div>
+    <div class="btn-group" aria-hidden="false">
+      <button class="btn-extra" id="btnNewQuote" aria-label="Nova frase">Nova Frase</button>
+      <button class="btn-extra" id="btnCopyQuote" aria-label="Copiar frase">Copiar Frase</button>
+    </div>
+    <label for="customMessage" style="color:var(--muted);font-size:0.9rem;display:block;text-align:left;">Escreva sua homenagem personalizada:</label>
+    <textarea id="customMessage" placeholder="Escreva aqui..."></textarea>
+    <div style="display:flex;gap:8px;justify-content:center;margin-bottom:6px;flex-wrap:wrap;">
+      <button class="btn-extra" id="btnApplyCustom">Aplicar Mensagem</button>
+      <button class="btn-extra" id="btnReset">Restaurar Frase</button>
+    </div>
+    <div id="feedback" role="status" aria-live="polite"></div>
+    <div id="countdown" aria-live="polite" aria-atomic="true"></div>
+    <div class="share-buttons" aria-label="Compartilhar">
+      <div class="share-button" id="shareFacebook" title="Compartilhar no Facebook" role="button" tabindex="0" aria-label="Compartilhar no Facebook"><i class="fab fa-facebook-f"></i></div>
+      <div class="share-button" id="shareTwitter" title="Compartilhar no Twitter" role="button" tabindex="0" aria-label="Compartilhar no Twitter"><i class="fab fa-twitter"></i></div>
+      <div class="share-button" id="shareWhatsApp" title="Compartilhar no WhatsApp" role="button" tabindex="0" aria-label="Compartilhar no WhatsApp"><i class="fab fa-whatsapp"></i></div>
+    </div>
+    <button class="btn-celebrate" id="btnCelebrate" aria-label="Comemorar">Comemorar!</button>
+    <div class="music-player" aria-hidden="false" style="margin-top:12px;">
+      <iframe src="https://open.spotify.com/embed/playlist/37i9dQZF1DXdbXrPNafg9d" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Lo-fi Beats"></iframe>
+    </div>
+    <div class="spotify-badge" style="margin-top:10px;">
+      <i class="fa-brands fa-spotify"></i><span style="color:var(--muted);font-weight:700;margin-left:8px;">Lo-fi Beats</span>
+    </div>
+  </section>
+</main>
+<div id="inspirationMessage" role="dialog" aria-live="polite" aria-modal="true">
+  <div class="dialog">
+    <p id="inspirationText">A força de uma mulher transforma o mundo. Celebre sua luz!</p>
+    <small>Dica: você pode copiar a frase e compartilhar.</small>
+    <button class="btn-extra" id="closeDialog" aria-label="Fechar mensagem">Fechar</button>
+  </div>
+</div>
+<script>
+  const quotes=[
+    '"Onde há uma mulher, há magia e revolução."',
+    '"A força de uma mulher transforma o mundo."',
+    '"Mulheres inspiram, lideram e transformam."',
+    '"Cada mulher é uma história de coragem e amor."',
+    '"Juntas somos mais fortes."'
+  ];
+  const quoteText=document.getElementById('quoteText'),
+    btnNewQuote=document.getElementById('btnNewQuote'),
+    btnCopyQuote=document.getElementById('btnCopyQuote'),
+    btnApplyCustom=document.getElementById('btnApplyCustom'),
+    btnReset=document.getElementById('btnReset'),
+    customMessage=document.getElementById('customMessage'),
+    feedback=document.getElementById('feedback'),
+    countdownEl=document.getElementById('countdown'),
+    btnCelebrate=document.getElementById('btnCelebrate'),
+    inspirationMessage=document.getElementById('inspirationMessage'),
+    closeDialog=document.getElementById('closeDialog'),
+    inspirationText=document.getElementById('inspirationText'),
+    themeToggle=document.getElementById('themeToggle'),
+    shareFacebook=document.getElementById('shareFacebook'),
+    shareTwitter=document.getElementById('shareTwitter'),
+    shareWhatsApp=document.getElementById('shareWhatsApp');
+
+  let feedbackTimer=null;
+  function showFeedback(msg){
+    feedback.textContent=msg;
+    if(feedbackTimer)clearTimeout(feedbackTimer);
+    feedbackTimer=setTimeout(()=>{feedback.textContent='';},2500);
+  }
+  btnNewQuote.addEventListener('click',()=>{
+    const idx=Math.floor(Math.random()*quotes.length);
+    quoteText.textContent=quotes[idx];
+    showFeedback('Frase atualizada!');
+  });
+  btnCopyQuote.addEventListener('click',async()=>{
+    const textToCopy=quoteText.textContent;
+    try{
+      if(navigator.clipboard&&window.isSecureContext){
+        await navigator.clipboard.writeText(textToCopy);
+      }else{
+        const ta=document.createElement('textarea');
+        ta.value=textToCopy;
+        ta.setAttribute('readonly','');
+        ta.style.position='fixed';
+        ta.style.top='-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      showFeedback('Frase copiada para a área de transferência!');
+    }catch{
+      showFeedback('Não foi possível copiar (verifique permissões).');
+    }
+  });
+  btnApplyCustom.addEventListener('click',()=>{
+    const txt=customMessage.value.trim();
+    if(txt){
+      quoteText.textContent=`"${txt}"`;
+      showFeedback('Mensagem personalizada aplicada!');
+      customMessage.value='';
+    }else showFeedback('Escreva uma mensagem antes de aplicar.');
+  });
+  btnReset.addEventListener('click',()=>{
+    quoteText.textContent=quotes[0];
+    showFeedback('Frase restaurada!');
+  });
+  themeToggle.addEventListener('click',()=>{
+    document.body.classList.toggle('light');
+    localStorage.setItem('theme',document.body.classList.contains('light')?'light':'dark');
+    showFeedback('Tema alterado!');
+  });
+  if(localStorage.getItem('theme')==='light')document.body.classList.add('light');
+
+  function getNextInternationalWomensDay(){
+    const now=new Date();
+    let year=now.getFullYear();
+    const target=new Date(year,2,8,0,0,0);
+    if(now>target)year++;
+    return new Date(year,2,8,0,0,0);
+  }
+  function updateCountdown(){
+    const target=getNextInternationalWomensDay();
+    const now=new Date();
+    const diff=target-now;
+    if(diff<=0){
+      countdownEl.textContent='Hoje é o Dia Internacional da Mulher!';
+      return;
+    }
+    const totalSeconds=Math.floor(diff/1000),
+      days=Math.floor(totalSeconds/(3600*24)),
+      hours=Math.floor((totalSeconds%(3600*24))/3600),
+      minutes=Math.floor((totalSeconds%3600)/60),
+      seconds=totalSeconds%60;
+    countdownEl.textContent=`Faltam ${days} dias, ${hours}h ${minutes}m ${seconds}s para o Dia Internacional da Mulher`;
+  }
+  updateCountdown();
+  setInterval(updateCountdown,1000);
+
+  function share(url){
+    const text=encodeURIComponent('Homenagem - Mês das Mulheres: '+quoteText.textContent);
+    const pageUrl=encodeURIComponent(window.location.href);
+    window.open(url.replace('{text}',text).replace('{url}',pageUrl),'_blank','noopener,noreferrer');
+  }
+  shareFacebook.addEventListener('click',()=>share('https://www.facebook.com/sharer/sharer.php?u={url}'));
+  shareTwitter.addEventListener('click',()=>share('https://twitter.com/intent/tweet?text={text}%20{url}'));
+  shareWhatsApp.addEventListener('click',()=>share('https://api.whatsapp.com/send?text={text}%20{url}'));
+  [shareFacebook,shareTwitter,shareWhatsApp].forEach(el=>{
+    el.addEventListener('keydown',e=>{
+      if(e.key==='Enter'||e.key===' '){
+        e.preventDefault();
+        el.click();
+      }
+    });
+  });
+
+  function openDialog(message){
+    inspirationText.textContent=message;
+    inspirationMessage.style.display='flex';
+    closeDialog.focus();
+  }
+  function closeDialogFn(){
+    inspirationMessage.style.display='none';
+    btnCelebrate.focus();
+  }
+  closeDialog.addEventListener('click',closeDialogFn);
+  inspirationMessage.addEventListener('click',e=>{
+    if(e.target===inspirationMessage)closeDialogFn();
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&inspirationMessage.style.display==='flex')closeDialogFn();
+  });
+
+  function fireConfetti(){
+    if(typeof confetti!=='function')return;
+    const duration=900;
+    const end=Date.now()+duration;
+    (function frame(){
+      confetti({particleCount:5,startVelocity:25,spread:70,origin:{x:Math.random(),y:0.8}});
+      if(Date.now()<end)requestAnimationFrame(frame);
+    })();
+  }
+  btnCelebrate.addEventListener('click',()=>{
+    fireConfetti();
+    openDialog('A força de uma mulher transforma o mundo. Celebre sua luz!');
+    showFeedback('Viva as mulheres!');
+  });
+</script>
+</body>
+</html>
